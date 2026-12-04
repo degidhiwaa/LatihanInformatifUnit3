@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Mengenal Pola - Kelas 1 SD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito untuk tampilan ramah anak & sangat mudah dibaca -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFDF7',
+                        softBlue: '#E0F2FE',
+                        softOrange: '#FFEDD5',
+                        softYellow: '#FEF9C3',
+                        softGreen: '#DCFCE7',
+                        softPink: '#FCE7F3',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFF7ED;
+            background-image: radial-gradient(#FDBA74 1.5px, transparent 1.5px), radial-gradient(#93C5FD 1.5px, #FFF7ED 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Animasi Memantul & Mengambang */
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.12); opacity: 1; }
+            70% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.4); }
+            50% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(168, 85, 247, 0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-bounce-in {
+            animation: bounceIn 0.55s cubic-bezier(0.215, 0.610, 0.355, 1.000) forwards;
+        }
+
+        .animate-shake {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        .animate-pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Gaya Tombol 3D Ramah Anak */
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.15);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-orange {
+            background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%);
+            box-shadow: 0 6px 0 #9A3412;
+        }
+        .btn-orange:active {
+            box-shadow: 0 2px 0 #9A3412;
+        }
+
+        .btn-green {
+            background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%);
+            box-shadow: 0 6px 0 #166534;
+        }
+        .btn-green:active {
+            box-shadow: 0 2px 0 #166534;
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #60A5FA 0%, #2563EB 100%);
+            box-shadow: 0 6px 0 #1E40AF;
+        }
+        .btn-blue:active {
+            box-shadow: 0 2px 0 #1E40AF;
+        }
+
+        /* Konfeti Sederhana */
+        .confetti-piece {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            pointer-events: none;
+            z-index: 100;
+            animation: confettiFall 2.5s linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-6 font-sans text-slate-800">
+
+    <!-- Container Utama -->
+    <main class="w-full max-w-3xl bg-white rounded-[2rem] shadow-2xl border-4 border-orange-300 overflow-hidden relative">
+        
+        <!-- Header Bar (Selalu tampil di atas) -->
+        <header class="bg-gradient-to-r from-orange-400 via-amber-400 to-orange-400 px-4 sm:px-6 py-3.5 flex items-center justify-between border-b-4 border-orange-500/30">
+            <div class="flex items-center gap-2.5">
+                <span class="bg-white text-orange-600 font-display font-bold px-3.5 py-1 rounded-full text-sm sm:text-base shadow-sm border-2 border-orange-200">
+                    G. Latihan Formatif
+                </span>
+                <span class="hidden sm:inline-block text-white font-display font-bold text-lg drop-shadow">
+                    Kelas 1 SD
+                </span>
+            </div>
+
+            <!-- Kontrol Suara (Mute/Unmute Efek & Suara Pembaca) -->
+            <div class="flex items-center gap-2">
+                <button id="toggleVoiceBtn" onclick="toggleAutoVoice()" title="Baca Soal Otomatis"
+                    class="flex items-center gap-1.5 bg-white/95 hover:bg-white text-orange-700 font-bold px-3 py-1.5 rounded-full text-xs sm:text-sm shadow border-2 border-orange-200 transition active:scale-95">
+                    <span id="voiceIcon">🗣️</span>
+                    <span id="voiceLabel" class="hidden sm:inline">Baca Otomatis: ON</span>
+                </button>
+                <button id="toggleSoundBtn" onclick="toggleSound()" title="Suara Efek"
+                    class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 bg-white/95 hover:bg-white text-orange-700 font-bold rounded-full shadow border-2 border-orange-200 transition active:scale-95">
+                    <span id="soundIcon" class="text-lg">🔊</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- ==================== 1. HALAMAN PEMBUKA ==================== -->
+        <section id="startScreen" class="p-6 sm:p-10 text-center flex flex-col items-center justify-center min-h-[480px]">
+            <div class="mb-4 inline-flex items-center gap-2 bg-amber-100 text-amber-800 px-4 py-1.5 rounded-full font-bold text-sm sm:text-base border-2 border-amber-300">
+                <span>🌟</span> Matematika Seru Kelas 1 <span>🌟</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-orange-600 mb-3 tracking-wide drop-shadow-sm">
+                Ayo Mengenal Pola!
+            </h1>
+
+            <p class="text-lg sm:text-xl text-slate-600 font-semibold max-w-lg mb-6 leading-relaxed">
+                Perhatikan gambar, warna, bentuk, dan bunyinya ya. Temukan apa yang harus ada di dalam kotak tanda tanya!
+            </p>
+
+            <!-- Ilustrasi Preview Ceria -->
+            <div class="bg-sky-50 border-4 border-sky-200 rounded-3xl p-4 sm:p-6 mb-8 flex items-center justify-center gap-3 sm:gap-5 shadow-inner animate-float">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-500 border-4 border-blue-700 shadow-md relative">
+                    <div class="w-3 h-4 bg-white rounded-full absolute top-2 left-2.5 opacity-80"></div>
+                </div>
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-amber-400 border-4 border-amber-600 shadow-md relative">
+                    <div class="w-3 h-4 bg-white rounded-full absolute top-2 left-2.5 opacity-80"></div>
+                </div>
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-500 border-4 border-blue-700 shadow-md relative">
+                    <div class="w-3 h-4 bg-white rounded-full absolute top-2 left-2.5 opacity-80"></div>
+                </div>
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-yellow-100 border-4 border-purple-500 flex items-center justify-center font-display font-bold text-2xl sm:text-3xl text-purple-600 shadow-md">
+                    ?
+                </div>
+            </div>
+
+            <button onclick="startQuiz()" 
+                class="btn-3d btn-orange text-white font-display font-bold text-2xl sm:text-3xl px-10 py-4 rounded-full flex items-center gap-3 cursor-pointer hover:brightness-105">
+                <span>Mulai Kuis!</span>
+                <span>🚀</span>
+            </button>
+        </section>
+
+        <!-- ==================== 2. HALAMAN KUIS ==================== -->
+        <section id="quizScreen" class="hidden p-4 sm:p-8">
+            <!-- Bar Progress Bintang -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5 bg-amber-50 p-3 rounded-2xl border-2 border-amber-200">
+                <div class="flex items-center gap-2">
+                    <span id="questionNumberBadge" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-orange-500 text-white font-display font-bold text-lg sm:text-xl flex items-center justify-center shadow">
+                        1
+                    </span>
+                    <span class="font-bold text-slate-700 text-base sm:text-lg">
+                        Soal <span id="currentQText">1</span> dari 5
+                    </span>
+                </div>
+
+                <!-- 5 Bintang Progress -->
+                <div id="starProgressBar" class="flex items-center gap-1.5 sm:gap-2" aria-label="Perolehan Bintang">
+                    <!-- Bintang akan di-render lewat JS -->
+                </div>
+            </div>
+
+            <!-- Pertanyaan & Tombol Baca Soal -->
+            <div class="flex items-start sm:items-center justify-between gap-3 mb-5">
+                <h2 id="questionText" class="font-display text-2xl sm:text-3xl font-bold text-slate-800 leading-snug">
+                    Warna apa yang harus ada di kotak?
+                </h2>
+                <button onclick="speakQuestion()" title="Dengarkan Soal"
+                    class="shrink-0 bg-sky-100 hover:bg-sky-200 active:scale-95 text-sky-700 border-2 border-sky-300 rounded-2xl p-3 flex items-center gap-1.5 font-bold text-sm sm:text-base shadow-sm transition cursor-pointer">
+                    <span class="text-xl">🔊</span>
+                    <span class="hidden sm:inline">Dengarkan</span>
+                </button>
+            </div>
+
+            <!-- Area Kotak Pola (Visual Utama) -->
+            <div class="bg-sky-100/80 border-4 border-sky-200 rounded-3xl p-4 sm:p-6 mb-6 shadow-inner">
+                <div id="patternContainer" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 min-h-[100px] sm:min-h-[120px]">
+                    <!-- Item pola akan di-render di sini -->
+                </div>
+            </div>
+
+            <!-- Pilihan Jawaban (Tombol Besar) -->
+            <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-5">
+                <!-- Tombol A, B, C akan di-render di sini -->
+            </div>
+
+            <!-- Kartu Umpan Balik / Penjelasan Ramah Anak -->
+            <div id="feedbackCard" class="hidden rounded-3xl p-4 sm:p-5 border-4 transition-all duration-300">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <!-- Ikon Ekspresi Besar -->
+                    <div id="feedbackEmoji" class="text-4xl sm:text-5xl bg-white w-16 h-16 rounded-2xl flex items-center justify-center shadow-sm shrink-0 border-2">
+                        🌟
+                    </div>
+
+                    <!-- Teks Judul & Penjelasan -->
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <h3 id="feedbackTitle" class="font-display text-xl sm:text-2xl font-bold">
+                                Hebat! Jawabanmu Benar!
+                            </h3>
+                            <button id="speakFeedbackBtn" onclick="speakFeedback()" 
+                                class="bg-white hover:bg-slate-50 active:scale-95 px-3 py-1.5 rounded-xl border-2 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm cursor-pointer">
+                                <span>🗣️</span>
+                                <span>Dengarkan Penjelasan</span>
+                            </button>
+                        </div>
+                        <p id="feedbackExplanation" class="text-base sm:text-lg font-semibold leading-relaxed">
+                            Penjelasan di sini...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tombol Lanjut (Hanya muncul jika jawaban sudah BENAR) -->
+                <div id="nextBtnWrapper" class="hidden mt-4 pt-3 border-t-2 border-green-200 flex justify-end">
+                    <button id="nextBtn" onclick="nextQuestion()" 
+                        class="btn-3d btn-green text-white font-display font-bold text-xl sm:text-2xl px-7 py-3 rounded-2xl flex items-center gap-2 cursor-pointer w-full sm:w-auto justify-center">
+                        <span id="nextBtnText">Soal Berikutnya</span>
+                        <span>➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. HALAMAN AKHIR / HASIL ==================== -->
+        <section id="resultScreen" class="hidden p-6 sm:p-10 text-center flex flex-col items-center justify-center min-h-[480px]">
+            <div class="text-6xl sm:text-7xl mb-3 animate-bounce">🏆</div>
+
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-orange-600 mb-2">
+                Luar Biasa, Kamu Hebat!
+            </h2>
+
+            <p class="text-lg sm:text-xl text-slate-600 font-bold mb-6">
+                Kamu sudah menyelesaikan semua latihan mengenal pola!
+            </p>
+
+            <!-- Tampilan 5 Bintang Besar -->
+            <div id="finalStars" class="flex items-center justify-center gap-2 sm:gap-3 bg-amber-50 border-4 border-amber-300 px-6 py-4 rounded-3xl mb-6 shadow-inner">
+                <!-- 5 Bintang Emas -->
+            </div>
+
+            <!-- Pesan Apresiasi Hangat -->
+            <div class="bg-green-50 border-4 border-green-200 rounded-3xl p-5 max-w-lg mb-8">
+                <p id="finalMessage" class="text-lg sm:text-xl text-green-800 font-bold leading-relaxed">
+                    Selamat ya! Kamu sangat teliti mengamati warna, gambar, bentuk, dan bunyi. Terus semangat belajar!
+                </p>
+            </div>
+
+            <button onclick="restartQuiz()" 
+                class="btn-3d btn-blue text-white font-display font-bold text-2xl sm:text-3xl px-9 py-4 rounded-full flex items-center gap-3 cursor-pointer hover:brightness-105">
+                <span>Main Lagi</span>
+                <span>🔄</span>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Footer Kecil -->
+    <footer class="mt-4 text-center text-slate-500 font-bold text-xs sm:text-sm">
+        Latihan Formatif Mengenal Pola • Matematika Kelas 1 SD
+    </footer>
+
+    <script>
+        // ==================== DATA 5 SOAL PERSIS SESUAI GAMBAR ====================
+        const quizData = [
+            {
+                id: 1,
+                question: "Warna apa yang harus ada di kotak?",
+                speechQuestion: "Nomor 1. Warna apa yang harus ada di kotak?",
+                pattern: ["blue_circle", "yellow_circle", "blue_circle", "yellow_circle", "blue_circle"],
+                options: [
+                    { key: "A", label: "Biru", visual: "blue_circle" },
+                    { key: "B", label: "Kuning", visual: "yellow_circle" },
+                    { key: "C", label: "Merah", visual: "red_circle" }
+                ],
+                correctKey: "B",
+                correctVisual: "yellow_circle",
+                wrongExplanation: "Wah, hampir tepat! Ayo kita lihat bersama: warnanya bergantian Biru lalu Kuning, Biru lalu Kuning. Nah, setelah warna Biru adalah warna Kuning!",
+                correctExplanation: "Hebat sekali! Polanya adalah Biru lalu Kuning berulang. Jadi setelah Biru adalah warna Kuning!"
+            },
+            {
+                id: 2,
+                question: "Gambar apa yang harus ada di kotak?",
+                speechQuestion: "Nomor 2. Gambar apa yang harus ada di kotak?",
+                pattern: ["apple", "orange", "orange", "apple", "orange", "orange", "apple"],
+                options: [
+                    { key: "A", label: "Apel", visual: "apple" },
+                    { key: "B", label: "Jeruk", visual: "orange" },
+                    { key: "C", label: "Bola", visual: "ball" }
+                ],
+                correctKey: "B",
+                correctVisual: "orange",
+                wrongExplanation: "Coba perhatikan lagi ya! Polanya adalah 1 Apel lalu 2 Jeruk, 1 Apel lalu 2 Jeruk. Setelah Apel, gambar berikutnya adalah Jeruk!",
+                correctExplanation: "Pintar! Inti polanya adalah 1 Apel lalu 2 Jeruk. Setelah gambar Apel, berikutnya adalah Jeruk!"
+            },
+            {
+                id: 3,
+                question: "Bentuk apa yang harus ada di kotak?",
+                speechQuestion: "Nomor 3. Bentuk apa yang harus ada di kotak?",
+                pattern: ["red_triangle", "blue_square", "red_triangle", "blue_square"],
+                options: [
+                    { key: "A", label: "Segitiga", visual: "red_triangle" },
+                    { key: "B", label: "Persegi", visual: "blue_square" },
+                    { key: "C", label: "Lingkaran", visual: "green_circle" }
+                ],
+                correctKey: "A",
+                correctVisual: "red_triangle",
+                wrongExplanation: "Yuk kita lihat urutannya! Bentuknya bergantian Segitiga lalu Persegi, Segitiga lalu Persegi. Jadi setelah Persegi, bentuk selanjutnya adalah Segitiga!",
+                correctExplanation: "Betul sekali! Pola bentuknya Segitiga lalu Persegi berulang. Setelah Persegi adalah Segitiga!"
+            },
+            {
+                id: 4,
+                question: "Bunyi apa yang harus ada di kotak?",
+                speechQuestion: "Nomor 4. Bunyi apa yang harus ada di kotak?",
+                pattern: ["tepuk", "hentak", "tepuk", "hentak", "tepuk"],
+                options: [
+                    { key: "A", label: "TEPUK", visual: "tepuk_small" },
+                    { key: "B", label: "HENTAK", visual: "hentak_small" },
+                    { key: "C", label: "DIAM", visual: "diam_small" }
+                ],
+                correctKey: "B",
+                correctVisual: "hentak",
+                wrongExplanation: "Ayo ikuti bunyinya sama-sama: TEPUK - HENTAK, TEPUK - HENTAK, TEPUK... Nah, setelah TEPUK bunyi berikutnya adalah HENTAK!",
+                correctExplanation: "Keren! Polanya adalah TEPUK lalu HENTAK. Setelah bunyi TEPUK berikutnya adalah HENTAK!"
+            },
+            {
+                id: 5,
+                question: "Gambar apa yang harus ada di kotak?",
+                speechQuestion: "Nomor 5. Gambar apa yang harus ada di kotak?",
+                pattern: ["fish", "ball", "balloon", "fish", "ball"],
+                options: [
+                    { key: "A", label: "Ikan", visual: "fish" },
+                    { key: "B", label: "Bola", visual: "ball" },
+                    { key: "C", label: "Balon", visual: "balloon" }
+                ],
+                correctKey: "C",
+                correctVisual: "balloon",
+                wrongExplanation: "Lihat urutannya dari depan ya! Urutannya adalah Ikan, Bola, lalu Balon. Diulang lagi: Ikan, Bola, lalu setelah Bola adalah Balon!",
+                correctExplanation: "Luar biasa! Inti polanya adalah Ikan, Bola, lalu Balon. Setelah Bola, gambar berikutnya adalah Balon!"
+            }
+        ];
+
+        // ==================== GENERATOR VISUAL SVG RAMAH ANAK ====================
+        function getVisualSVG(type, size = "large") {
+            const dim = size === "large" ? "w-14 h-14 sm:w-16 sm:h-16" : "w-9 h-9 sm:w-10 sm:h-10";
+            
+            switch (type) {
+                // --- SOAL 1: LINGKARAN WARNA ---
+                case "blue_circle":
+                    return `
+                        <svg viewBox="0 0 80 80" class="${dim} drop-shadow">
+                            <circle cx="40" cy="40" r="34" fill="#3B82F6" stroke="#1D4ED8" stroke-width="4"/>
+                            <ellipse cx="28" cy="28" rx="6" ry="9" fill="#FFFFFF" opacity="0.85"/>
+                        </svg>`;
+                case "yellow_circle":
+                    return `
+                        <svg viewBox="0 0 80 80" class="${dim} drop-shadow">
+                            <circle cx="40" cy="40" r="34" fill="#FACC15" stroke="#CA8A04" stroke-width="4"/>
+                            <ellipse cx="28" cy="28" rx="6" ry="9" fill="#FFFFFF" opacity="0.85"/>
+                        </svg>`;
+                case "red_circle":
+                    return `
+                        <svg viewBox="0 0 80 80" class="${dim} drop-shadow">
+                            <circle cx="40" cy="40" r="34" fill="#EF4444" stroke="#B91C1C" stroke-width="4"/>
+                            <ellipse cx="28" cy="28" rx="6" ry="9" fill="#FFFFFF" opacity="0.85"/>
+                        </svg>`;
+                case "green_circle":
+                    return `
+                        <svg viewBox="0 0 80 80" class="${dim} drop-shadow">
+                            <circle cx="40" cy="40" r="34" fill="#22C55E" stroke="#15803D" stroke-width="4"/>
+                            <ellipse cx="28" cy="28" rx="6" ry="9" fill="#FFFFFF" opacity="0.85"/>
+                        </svg>`;
+
+                // --- SOAL 2: APEL, JERUK, BOLA ---
+                case "apple":
+                    return `
+                        <svg viewBox="0 0 80 80" class="${dim} drop-shadow">
+                            <!-- Tangkai & Daun -->
+                            <path d="M40 22 Q42 10 48 8" stroke="#78350F" stroke-width="4" stroke-linecap="round" fill="none"/>
+                            <path d="M41 18 Q54 10 58 20 Q48 25 41 18 Z" fill="#22C55E" stroke="#15803D" stroke-width="2"/>
+                            <!-- Badan Apel -->
+                            <path d="M40 26 C26 20, 12 30, 15 48 C18 65, 32 72, 40 67 C48 72, 62 65, 65 48 C68 30, 54 20, 40 26 Z" fill="#EF4444" stroke="#B91C1C" stroke-width="3"/>
+                            <!-- Kilau -->
+                            <ellipse cx="26" cy="38" rx="4" ry="7" transform="rotate(-15 26 38)" fill="#FCA5A5" opacity="0.8"/>
+                        </svg>`;
+                case "orange":
+                    return `
+                        <svg viewBox="0 0 80 80" class="${dim} drop-shadow">
+                            <!-- Daun Kecil -->
+                            <path d="M40 16 Q50 8 55 16 Q46 21 40 16 Z" fill="#22C55E" stroke="#15803D" stroke-width="2"/>
+                            <!-- Badan Jeruk -->
+                            <circle cx="40" cy="44" r="28" fill="#FB923C" stroke="#C2410C" stroke-width="3"/>
+                            <!-- Bintik Jeruk -->
+                            <circle cx="30" cy="36" r="2" fill="#FED7AA"/>
+                            <circle cx="26" cy="45" r="2" fill="#FED7AA"/>
+                            <circle cx="33" cy="52" r="2" fill="#FED7AA"/>
+                            <ellipse cx="29" cy="32" rx="4" ry="6" transform="rotate(-20 29 32)" fill="#FFFFFF" opacity="0.6"/>
+                        </svg>`;
+
+                // --- SOAL 3: SEGITIGA MERAH & PERSEGI BIRU ---
+                case "red_triangle":
+                    return `
+                        <svg viewBox="0 0 80 80" class="${dim} drop-shadow">
+                            <polygon points="40,10 72,68 8,68" fill="#EF4444" stroke="#B91C1C" stroke-width="4" stroke-linejoin="round"/>
+                        </svg>`;
+                case "blue_square":
+                    return `
+                        <svg viewBox="0 0 80 80" class="${dim} drop-shadow">
+                            <rect x="12" y="12" width="56" height="56" rx="6" fill="#3B82F6" stroke="#1D4ED8" stroke-width="4"/>
+                        </svg>`;
+
+                // --- SOAL 4: TEPUK & HENTAK ---
+                case "tepuk":
+                    return `
+                        <div class="bg-blue-500 border-4 border-blue-700 text-white rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 shadow-md flex flex-col items-center justify-center min-w-[78px] sm:min-w-[94px]">
+                            <span class="text-xl sm:text-2xl leading-none mb-1">👏</span>
+                            <span class="font-display font-bold text-sm sm:text-base tracking-wide">TEPUK</span>
+                        </div>`;
+                case "hentak":
+                    return `
+                        <div class="bg-orange-400 border-4 border-orange-600 text-white rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 shadow-md flex flex-col items-center justify-center min-w-[78px] sm:min-w-[94px]">
+                            <span class="text-xl sm:text-2xl leading-none mb-1">🦶</span>
+                            <span class="font-display font-bold text-sm sm:text-base tracking-wide">HENTAK</span>
+                        </div>`;
+                case "tepuk_small":
+                    return `<span class="text-2xl">👏</span>`;
+                case "hentak_small":
+                    return `<span class="text-2xl">🦶</span>`;
+                case "diam_small":
+                    return `<span class="text-2xl">🤫</span>`;
+
+                // --- SOAL 5: IKAN, BOLA PANTAI, BALON BIRU ---
+                case "fish":
+                    return `
+                        <svg viewBox="0 0 80 80" class="${dim} drop-shadow">
+                            <!-- Ekor -->
+                            <polygon points="54,40 74,24 70,40 74,56" fill="#F97316" stroke="#C2410C" stroke-width="3" stroke-linejoin="round"/>
+                            <!-- Sirip Atas & Bawah -->
+                            <path d="M32 24 Q40 12 46 25 Z" fill="#FB923C" stroke="#C2410C" stroke-width="2.5"/>
+                            <path d="M34 55 Q42 66 47 54 Z" fill="#FB923C" stroke="#C2410C" stroke-width="2.5"/>
+                            <!-- Badan Ikan -->
+                            <ellipse cx="34" cy="40" rx="24" ry="17" fill="#FB923C" stroke="#C2410C" stroke-width="3"/>
+                            <!-- Garis Insang & Mata -->
+                            <path d="M24 27 Q29 40 24 53" stroke="#C2410C" stroke-width="2.5" fill="none"/>
+                            <circle cx="18" cy="36" r="3.5" fill="#1E293B"/>
+                            <circle cx="17" cy="35" r="1.2" fill="#FFFFFF"/>
+                        </svg>`;
+                case "ball":
+                    return `
+                        <svg viewBox="0 0 80 80" class="${dim} drop-shadow">
+                            <circle cx="40" cy="40" r="30" fill="#FFFFFF" stroke="#334155" stroke-width="3"/>
+                            <!-- Segmen Warna-Warni Bola Pantai -->
+                            <path d="M40 40 L40 10 A30 30 0 0 1 66 25 Z" fill="#EF4444"/>
+                            <path d="M40 40 L66 55 A30 30 0 0 1 40 70 Z" fill="#3B82F6"/>
+                            <path d="M40 40 L14 55 A30 30 0 0 1 14 25 Z" fill="#FACC15"/>
+                            <circle cx="40" cy="40" r="30" fill="none" stroke="#334155" stroke-width="3"/>
+                            <circle cx="40" cy="40" r="6" fill="#FFFFFF" stroke="#334155" stroke-width="2.5"/>
+                        </svg>`;
+                case "balloon":
+                    return `
+                        <svg viewBox="0 0 80 80" class="${dim} drop-shadow">
+                            <!-- Tali Balon -->
+                            <path d="M40 58 Q35 66 42 72 Q46 76 40 78" stroke="#64748B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <!-- Simpul Balon -->
+                            <polygon points="40,53 35,59 45,59" fill="#2563EB"/>
+                            <!-- Badan Balon -->
+                            <ellipse cx="40" cy="32" rx="20" ry="24" fill="#3B82F6" stroke="#1D4ED8" stroke-width="3"/>
+                            <!-- Kilau Balon -->
+                            <ellipse cx="32" cy="23" rx="4" ry="8" transform="rotate(-20 32 23)" fill="#BFDBFE" opacity="0.85"/>
+                        </svg>`;
+                default:
+                    return "";
+            }
+        }
+
+        // ==================== STATE APLIKASI ====================
+        let currentQuestionIndex = 0;
+        let completedQuestions = [false, false, false, false, false];
+        let isQuestionSolved = false;
+        let soundEnabled = true;
+        let autoVoiceEnabled = true;
+        let currentFeedbackSpeech = "";
+
+        // ==================== WEB AUDIO API (EFEK SUARA TANPA FILE EKSTERNAL) ====================
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, type, duration, delay = 0, volume = 0.2) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                
+                gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {
+                // Abaikan jika browser memblokir audio sebelum interaksi
+            }
+        }
+
+        function playClickSound() {
+            playTone(520, 'sine', 0.1, 0, 0.15);
+        }
+
+        function playWrongSound() {
+            // Bunyi lembut "boing" rendah yang tidak mengagetkan anak
+            playTone(280, 'triangle', 0.22, 0, 0.2);
+            playTone(220, 'triangle', 0.3, 0.15, 0.2);
+        }
+
+        function playCorrectSound() {
+            // Melodi ceria naik (C5 - E5 - G5 - C6)
+            playTone(523.25, 'sine', 0.18, 0, 0.22);
+            playTone(659.25, 'sine', 0.18, 0.12, 0.22);
+            playTone(783.99, 'sine', 0.18, 0.24, 0.22);
+            playTone(1046.50, 'sine', 0.4, 0.36, 0.25);
+        }
+
+        function playFanfareSound() {
+            // Fanfare kemenangan akhir kuis
+            const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+            const times = [0, 0.14, 0.28, 0.42, 0.62, 0.78];
+            const durations = [0.15, 0.15, 0.15, 0.2, 0.15, 0.5];
+            notes.forEach((n, i) => playTone(n, 'triangle', durations[i], times[i], 0.25));
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playClickSound();
+        }
+
+        // ==================== WEB SPEECH API (PEMBACA SUARA BAHASA INDONESIA) ====================
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel(); // Hentikan suara sebelumnya
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'id-ID';
+            utterance.rate = 0.92; // Sedikit lebih pelan agar jelas untuk anak kelas 1
+            utterance.pitch = 1.1; // Nada ramah & ceria
+
+            // Cari suara Bahasa Indonesia jika tersedia
+            const voices = window.speechSynthesis.getVoices();
+            const idVoice = voices.find(v => v.lang.includes('id') || v.lang.includes('ID'));
+            if (idVoice) {
+                utterance.voice = idVoice;
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Preload voices
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+
+        function toggleAutoVoice() {
+            autoVoiceEnabled = !autoVoiceEnabled;
+            const icon = document.getElementById('voiceIcon');
+            const label = document.getElementById('voiceLabel');
+            if (autoVoiceEnabled) {
+                icon.textContent = '🗣️';
+                label.textContent = 'Baca Otomatis: ON';
+                speakText("Suara pembaca aktif.");
+            } else {
+                icon.textContent = '🤐';
+                label.textContent = 'Baca Otomatis: OFF';
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function speakQuestion() {
+            const q = quizData[currentQuestionIndex];
+            speakText(q.speechQuestion);
+        }
+
+        function speakFeedback() {
+            if (currentFeedbackSpeech) {
+                speakText(currentFeedbackSpeech);
+            }
+        }
+
+        // ==================== LOGIKA NAVIGASI & RENDER KUIS ====================
+        function startQuiz() {
+            initAudio();
+            playClickSound();
+            currentQuestionIndex = 0;
+            completedQuestions = [false, false, false, false, false];
+            
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            
+            renderQuestion();
+        }
+
+        function renderStarProgress() {
+            const container = document.getElementById('starProgressBar');
+            container.innerHTML = '';
+            for (let i = 0; i < quizData.length; i++) {
+                const isEarned = completedQuestions[i];
+                const isCurrent = i === currentQuestionIndex;
+                const starSpan = document.createElement('span');
+                starSpan.className = `text-2xl sm:text-3xl transition-transform duration-300 ${
+                    isEarned ? 'scale-110 drop-shadow' : isCurrent ? 'opacity-70 scale-105' : 'opacity-30 grayscale'
+                }`;
+                starSpan.textContent = isEarned ? '⭐' : '☆';
+                container.appendChild(starSpan);
+            }
+        }
+
+        function renderQuestion() {
+            isQuestionSolved = false;
+            const q = quizData[currentQuestionIndex];
+
+            // Update header & progress
+            document.getElementById('questionNumberBadge').textContent = q.id;
+            document.getElementById('currentQText').textContent = q.id;
+            document.getElementById('questionText').textContent = q.question;
+            renderStarProgress();
+
+            // Sembunyikan kartu umpan balik
+            const feedbackCard = document.getElementById('feedbackCard');
+            feedbackCard.classList.add('hidden');
+            document.getElementById('nextBtnWrapper').classList.add('hidden');
+
+            // Render Barisan Pola + Kotak Tanda Tanya [?]
+            const patternContainer = document.getElementById('patternContainer');
+            patternContainer.innerHTML = '';
+
+            q.pattern.forEach((item, idx) => {
+                const itemWrapper = document.createElement('div');
+                itemWrapper.className = 'flex items-center justify-center animate-bounce-in';
+                itemWrapper.style.animationDelay = `${idx * 0.06}s`;
+                itemWrapper.innerHTML = getVisualSVG(item, "large");
+                patternContainer.appendChild(itemWrapper);
+            });
+
+            // Kotak Tanda Tanya [?]
+            const mysteryBox = document.createElement('div');
+            mysteryBox.id = 'mysteryBox';
+            mysteryBox.className = 'w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-yellow-100 border-4 border-purple-500 flex items-center justify-center font-display font-bold text-3xl sm:text-4xl text-purple-600 shadow-md animate-pulse-glow transition-all duration-300';
+            mysteryBox.innerHTML = '?';
+            patternContainer.appendChild(mysteryBox);
+
+            // Render Tombol Pilihan A, B, C
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.id = `optBtn_${opt.key}`;
+                btn.onclick = () => handleAnswer(opt.key);
+                btn.className = 'btn-3d bg-white hover:bg-amber-50 border-4 border-slate-300 rounded-2xl p-3.5 sm:p-4 flex items-center justify-center sm:justify-start gap-3.5 cursor-pointer transition-colors';
+                
+                btn.innerHTML = `
+                    <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-orange-100 text-orange-700 border-2 border-orange-300 font-display font-bold text-xl sm:text-2xl flex items-center justify-center shrink-0">
+                        ${opt.key}
+                    </span>
+                    <div class="shrink-0 flex items-center justify-center">
+                        ${getVisualSVG(opt.visual, "small")}
+                    </div>
+                    <span class="font-display font-bold text-xl sm:text-2xl text-slate-800">
+                        ${opt.label}
+                    </span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Bacakan soal otomatis jika aktif
+            if (autoVoiceEnabled) {
+                setTimeout(() => speakQuestion(), 350);
+            }
+        }
+
+        function handleAnswer(selectedKey) {
+            if (isQuestionSolved) return; // Jangan proses jika sudah terjawab benar
+
+            const q = quizData[currentQuestionIndex];
+            const btn = document.getElementById(`optBtn_${selectedKey}`);
+            const feedbackCard = document.getElementById('feedbackCard');
+            const feedbackEmoji = document.getElementById('feedbackEmoji');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackExplanation = document.getElementById('feedbackExplanation');
+            const speakBtn = document.getElementById('speakFeedbackBtn');
+
+            if (selectedKey === q.correctKey) {
+                // ==================== JAWABAN BENAR ====================
+                isQuestionSolved = true;
+                completedQuestions[currentQuestionIndex] = true;
+                playCorrectSound();
+                triggerConfetti();
+                renderStarProgress();
+
+                // Ubah tampilan tombol benar menjadi hijau cerah
+                btn.classList.remove('bg-white', 'hover:bg-amber-50', 'border-slate-300');
+                btn.classList.add('bg-green-100', 'border-green-500');
+
+                // Nonaktifkan semua tombol pilihan
+                q.options.forEach(opt => {
+                    const b = document.getElementById(`optBtn_${opt.key}`);
+                    b.disabled = true;
+                    if (opt.key !== selectedKey) {
+                        b.classList.add('opacity-50');
+                    }
+                });
+
+                // Isi kotak tanda tanya [?] dengan jawaban yang benar!
+                const mysteryBox = document.getElementById('mysteryBox');
+                mysteryBox.classList.remove('bg-yellow-100', 'border-purple-500', 'animate-pulse-glow');
+                mysteryBox.classList.add('bg-green-100', 'border-green-500', 'animate-bounce-in');
+                mysteryBox.innerHTML = getVisualSVG(q.correctVisual, "large");
+
+                // Tampilkan Kartu Pujian & Penguatan
+                feedbackCard.className = 'rounded-3xl p-4 sm:p-5 border-4 bg-green-50 border-green-400 text-green-900 animate-bounce-in';
+                feedbackEmoji.textContent = '🎉';
+                feedbackEmoji.className = 'text-4xl sm:text-5xl bg-white w-16 h-16 rounded-2xl flex items-center justify-center shadow-sm shrink-0 border-2 border-green-300';
+                feedbackTitle.textContent = 'Hebat! Jawabanmu Benar! ⭐';
+                feedbackTitle.className = 'font-display text-xl sm:text-2xl font-bold text-green-700';
+                feedbackExplanation.textContent = q.correctExplanation;
+                speakBtn.className = 'bg-white hover:bg-green-100 text-green-800 border-green-300 active:scale-95 px-3 py-1.5 rounded-xl border-2 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm cursor-pointer';
+
+                // Tampilkan tombol Soal Berikutnya / Lihat Hasil
+                const nextBtnWrapper = document.getElementById('nextBtnWrapper');
+                const nextBtnText = document.getElementById('nextBtnText');
+                nextBtnWrapper.classList.remove('hidden');
+                nextBtnText.textContent = (currentQuestionIndex === quizData.length - 1) ? 'Lihat Hasil Bintangmu!' : 'Soal Berikutnya';
+
+                currentFeedbackSpeech = "Hebat! Jawabanmu Benar! " + q.correctExplanation;
+                if (autoVoiceEnabled) {
+                    setTimeout(() => speakFeedback(), 300);
+                }
+
+            } else {
+                // ==================== JAWABAN SALAH ====================
+                playWrongSound();
+
+                // Animasi bergetar & warna merah lembut pada tombol yang salah
+                btn.classList.remove('animate-shake');
+                void btn.offsetWidth; // Trigger reflow agar animasi bisa berulang
+                btn.classList.add('animate-shake', 'bg-red-100', 'border-red-400');
+                btn.classList.remove('bg-white', 'hover:bg-amber-50', 'border-slate-300');
+
+                // Kotak tanda tanya TETAP tanda tanya [?]
+                // Tampilkan Kartu Penjelasan Ramah Anak Kelas 1
+                feedbackCard.className = 'rounded-3xl p-4 sm:p-5 border-4 bg-amber-50 border-amber-400 text-amber-950 animate-bounce-in';
+                feedbackEmoji.textContent = '🤔';
+                feedbackEmoji.className = 'text-4xl sm:text-5xl bg-white w-16 h-16 rounded-2xl flex items-center justify-center shadow-sm shrink-0 border-2 border-amber-300';
+                feedbackTitle.textContent = 'Ayo Coba Lagi! Kamu Pasti Bisa 💪';
+                feedbackTitle.className = 'font-display text-xl sm:text-2xl font-bold text-orange-600';
+                feedbackExplanation.textContent = q.wrongExplanation;
+                speakBtn.className = 'bg-white hover:bg-amber-100 text-amber-900 border-amber-300 active:scale-95 px-3 py-1.5 rounded-xl border-2 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm cursor-pointer';
+
+                document.getElementById('nextBtnWrapper').classList.add('hidden');
+
+                currentFeedbackSpeech = q.wrongExplanation;
+                if (autoVoiceEnabled) {
+                    setTimeout(() => speakFeedback(), 250);
+                }
+            }
+        }
+
+        function nextQuestion() {
+            playClickSound();
+            window.speechSynthesis.cancel();
+
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        function showResultScreen() {
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            playFanfareSound();
+            triggerConfetti();
+
+            const finalStars = document.getElementById('finalStars');
+            finalStars.innerHTML = '';
+            for (let i = 0; i < 5; i++) {
+                const s = document.createElement('span');
+                s.className = 'text-4xl sm:text-6xl animate-bounce-in drop-shadow';
+                s.style.animationDelay = `${i * 0.12}s`;
+                s.textContent = '⭐';
+                finalStars.appendChild(s);
+            }
+
+            const msg = "Luar biasa, kamu hebat! Kamu berhasil mengumpulkan 5 bintang dalam latihan mengenal pola. Terus semangat belajar ya!";
+            if (autoVoiceEnabled) {
+                setTimeout(() => speakText(msg), 400);
+            }
+        }
+
+        function restartQuiz() {
+            playClickSound();
+            window.speechSynthesis.cancel();
+            startQuiz();
+        }
+
+        // ==================== EFEK KONFETI CERIA ====================
+        function triggerConfetti() {
+            const colors = ['#F87171', '#FBBF24', '#34D399', '#60A5FA', '#A78BFA', '#F472B6'];
+            for (let i = 0; i < 28; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti-piece';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-15px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+                conf.style.animationDelay = (Math.random() * 0.3) + 's';
+                document.body.appendChild(conf);
+                
+                setTimeout(() => conf.remove(), 3200);
+            }
+        }
+    </script>
+</body>
+</html>
